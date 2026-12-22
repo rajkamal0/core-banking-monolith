@@ -33,24 +33,30 @@ public class Transaction {
 	@Column(name="TRANSACTION_ID", unique = true, nullable = false)
 	private String txnID;
 	
-	@Column(name="DEBIT_ACCOUNT")
+	@Column(name="DEBIT_ACCOUNT", nullable = false)
 	private String debitAccount;
 	
-	@Column(name="CREDIT_ACCOUNT")
+	@Column(name="CREDIT_ACCOUNT", nullable = false)
 	private String creditAccount;
 	
-	@Column(name="TXN_AMT")
+	@Column(name="TXN_AMT", nullable = false)
 	private BigDecimal amount;
 	
-	@Column(name="CCY_CODE")
+	@Column(name="CCY_CODE", nullable = false)
 	private String ccyCode;
 	
-	@Column(name="TXN_TYPE")
+	@Column(name="TXN_TYPE", nullable = false)
 	private Character txnType;
 	
 	@UpdateTimestamp
-	@Column(name="TXN_TIME")
+	@Column(name="TXN_TIME", nullable = false)
 	private LocalDateTime txnTime;
+	
+	@Column(name="DR_UPD_BAL", nullable = false)
+	private BigDecimal drUpdBal;
+	
+	@Column(name="CR_UPD_BAL", nullable = false)
+	private BigDecimal crUpdBal;
 	
 	@PrePersist
 	public void assignTxnId() {
