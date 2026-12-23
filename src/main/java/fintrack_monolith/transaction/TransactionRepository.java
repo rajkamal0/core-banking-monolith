@@ -17,7 +17,7 @@ public interface TransactionRepository extends JpaRepository<Transaction, Intege
 	Optional<Transaction> findByTxnID(String txnID);
 	
 	
-	@Query(value = "SELECT t FROM Transaction t WHERE t.creditAccount = :accountNumber OR t.debitAccount = :accountNumber")
+	@Query(value = "SELECT t FROM Transaction t WHERE (t.creditAccount = :accountNumber OR t.debitAccount = :accountNumber) order by t.txnTime ASC, t.txnID ASC")
 	List<Transaction> findByAccountNumber(@Param ("accountNumber") String accountNumber);
 	
 	boolean existsByTxnID(String txnID);
